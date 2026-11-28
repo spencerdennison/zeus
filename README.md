@@ -17,18 +17,6 @@ Configuration for my server.
 
 ## Installation
 
-Update and upgrade apt package repository
-
-```bash
-sudo apt update && sudo apt upgrade
-```
-
-Install Ansible and Git
-
-```bash
-sudo apt install ansible git
-```
-
 Clone repository
 
 ```bash
@@ -39,6 +27,18 @@ Change directory to zeus
 
 ```bash
 cd zeus
+```
+
+Update and upgrade apt package repository
+
+```bash
+./scripts/update_pkgs.sh
+```
+
+Install Ansible and Git
+
+```bash
+sudo apt install ansible git
 ```
 
 Run Ansible playbooks
