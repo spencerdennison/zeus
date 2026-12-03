@@ -1,0 +1,23 @@
+- name: start container
+  community.docker.docker_container:
+    name: soulseek
+    image: slskd/slskd
+    ports:
+      - '5030:5030'
+      - '5031:5031'
+      - '50300:50300'
+    env:
+      PUID: '1000'
+      PGID: '1000'
+      SLSKD_DOWNLOADS_DIR: '/downloads'
+      SLSKD_USERNAME: '{{ soulseek_ui_user }}'
+      SLSKD_PASSWORD: '{{ soulseek_ui_password }}'
+      SLSKD_SLSK_USERNAME: '{{ soulseek_user }}'
+      SLSKD_SLSK_PASSWORD: '{{ soulseek_password }}' 
+    volumes:
+      - '/srv/docker/soulseek:/app'
+      - '/srv/docker/soulseek/downloads:/downloads:rw'
+    networks:
+      - name: '{{ network }}'
+    restart_policy: 'always'
+    state: started
