@@ -1,3 +1,11 @@
+- name: create soulseek dir
+  ansible.builtin.file:
+    path: /srv/docker/soulseek
+    owner: '1000'
+    group: '1000'
+    mode: '0755'
+    state: directory
+
 - name: start container
   community.docker.docker_container:
     name: soulseek
