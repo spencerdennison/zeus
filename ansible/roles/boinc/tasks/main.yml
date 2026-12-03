@@ -3,7 +3,7 @@
     name: boinc
     image: boinc/client
     ports:
-      - '2005:31416'
+      - '31416:31416'
     volumes:
       - '/srv/docker/boinc:/var/lib/boinc'
     networks:

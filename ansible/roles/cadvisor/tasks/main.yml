@@ -3,7 +3,7 @@
     name: cadvisor
     image: ghcr.io/google/cadvisor
     ports:
-      - '2008:8080'
+      - '8080:8080'
     devices:
       - '/dev/kmsg:/dev/kmsg'
     volumes:
