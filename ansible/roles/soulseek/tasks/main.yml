@@ -25,8 +25,17 @@
       SLSKD_SLSK_PASSWORD: '{{ soulseek_password }}' 
     volumes:
       - '/srv/docker/soulseek:/app'
-      - '/srv/docker/soulseek/downloads:/downloads:rw'
+      - '/srv/docker/soulseek/downloads:/downloads'
+      - '/srv/docker/music:/music'
     networks:
       - name: '{{ network }}'
     restart_policy: 'always'
     state: started
+
+- name: correct downloads dir
+  ansible.builtin.file:
+    path: /srv/docker/soulseek/downloads
+    owner: '1000'
+    group: '1000'
+    mode: '0755'
+    state: 'directory'
