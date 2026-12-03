@@ -1,0 +1,21 @@
+directory: /music
+import:
+  copy: no
+  move: yes
+  write: yes
+  log: beetslog.txt
+art_filename: albumart
+plugins: duplicates embedart fetchart lastgenre lyrics missing musicbrainz replaygain scrub the
+pluginpath: /srv/docker/beets/myplugins
+ui:
+  color: yes
+
+paths:
+  default: $albumartist/$album/$track $title
+  singleton: Singletons/$artist - $title
+  comp: $album/$track $title
+  albumtype:soundtrack: Soundtracks/$album/$track $title
+
+replaygain:
+  backend: command
+  command: mp3gain
