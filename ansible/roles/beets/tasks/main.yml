@@ -29,8 +29,7 @@
 - name: automate music importing 
   ansible.builtin.cron:
     name: beets import
-    weekday: "*"
     minute: "5"
     hour: "*"
-    user: '1000'
+    user: 'administrator'
     job: '../files/import.sh'
