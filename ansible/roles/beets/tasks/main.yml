@@ -29,7 +29,7 @@
 - name: automate music importing 
   ansible.builtin.cron:
     name: beets import
-    minute: "5"
-    hour: "*"
+    minute: '*/5'
+    hour: '*'
     user: 'administrator'
     job: '../files/import.sh'
