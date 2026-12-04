@@ -31,5 +31,5 @@
     name: beets import
     minute: '*/5'
     hour: '*'
-    user: 'administrator'
+    weekday: '*'
     job: '{{ playbook_dir }}/roles/beets/files/import.sh'
