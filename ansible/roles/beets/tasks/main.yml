@@ -25,3 +25,12 @@
       - name: '{{ network }}'
     restart_policy: 'always'
     state: started
+
+- name: automate music importing 
+  ansible.builtin.cron:
+    name: beets import
+    weekday: "*"
+    minute: "5"
+    hour: "*"
+    user: '1000'
+    job: '../files/import.sh'

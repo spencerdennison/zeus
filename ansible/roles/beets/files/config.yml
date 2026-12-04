@@ -1,8 +1,9 @@
 directory: /music
 import:
-  copy: no
   move: yes
   write: yes
+  incremental: yes
+  quiet: yes
   log: beetslog.txt
 art_filename: albumart
 plugins: duplicates embedart fetchart lastgenre lyrics missing musicbrainz replaygain scrub the
