@@ -32,4 +32,4 @@
     minute: '*/5'
     hour: '*'
     user: 'administrator'
-    job: '../files/import.sh'
+    job: '{{ playbook_dir }}/roles/beets/files/import.sh'
