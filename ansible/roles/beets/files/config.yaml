@@ -3,7 +3,9 @@ import:
   move: yes
   write: yes
   incremental: yes
+  incremental_skip_later: yes
   quiet: yes
+  quiet_fallback: asis
   log: beetslog.txt
 art_filename: albumart
 plugins: duplicates embedart fetchart lastgenre lyrics missing musicbrainz replaygain scrub the
