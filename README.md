@@ -44,7 +44,7 @@ Run Ansible playbooks
 ## Post-Installation
 
 - Briefly Allow SSH to server using password for ssh-copy, 
-revert after ensuring SSH access works as intended
+revert after ensuring SSH access
 
 Reboot system
 
