@@ -46,7 +46,7 @@ Run Ansible playbooks
 - Briefly Allow SSH to server using password for ssh-copy, 
 revert after ensuring SSH access works as intended
 
-Reboot server
+Reboot system
 
 ```bash
 sudo reboot
