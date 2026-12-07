@@ -1,8 +1,8 @@
 - name: create beets dir
   ansible.builtin.file:
     path: /srv/docker/beets
-    owner: '1000'
-    group: '1000'
+    owner: administrator
+    group: administrator
     mode: '0755'
     state: directory
 
@@ -15,18 +15,18 @@
     env:
       PUID: '1000'
       PGID: '1000'
-      BEETSDIR: '/config'
+      BEETSDIR: /config
     volumes:
-      - '/srv/docker/beets/config:/config'
+      - /srv/docker/beets/config:/config
       - '{{ playbook_dir }}/roles/beets/files/config.yaml:/config/config.yaml'
-      - '/srv/docker/music:/music'
-      - '/srv/docker/soulseek/downloads:/downloads'
+      - /srv/docker/music:/music
+      - /srv/docker/soulseek/downloads:/downloads
     networks:
       - name: '{{ network }}'
-    restart_policy: 'always'
+    restart_policy: always
     state: started
 
-- name: automate music importing 
+- name: music import cronjob
   ansible.builtin.cron:
     name: beets import
     minute: '*/5'

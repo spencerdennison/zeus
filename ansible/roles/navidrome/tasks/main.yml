@@ -1,8 +1,8 @@
 - name: create music dir
   ansible.builtin.file:
     path: /srv/docker/music
-    owner: '1000'
-    group: '1000'
+    owner: administrator
+    group: administrator
     mode: '0755'
     state: directory
 
@@ -13,9 +13,9 @@
     ports:
       - '4533:4533'
     volumes:
-      - '/srv/docker/navidrome/data:/data:rw'
-      - '/srv/docker/music:/music:ro'
+      - /srv/docker/navidrome/data:/data:rw
+      - /srv/docker/music:/music:ro
     networks:
       - name: '{{ network }}'
-    restart_policy: 'always'
+    restart_policy: always
     state: started

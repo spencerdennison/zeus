@@ -1,8 +1,8 @@
 - name: create soulseek dir
   ansible.builtin.file:
     path: /srv/docker/soulseek
-    owner: '1000'
-    group: '1000'
+    owner: administrator
+    group: administrator 
     mode: '0755'
     state: directory
 
@@ -17,25 +17,25 @@
     env:
       PUID: '1000'
       PGID: '1000'
-      SLSKD_DOWNLOADS_DIR: '/downloads'
-      SLSKD_SHARED_DIR: '/music'
+      SLSKD_DOWNLOADS_DIR: /downloads
+      SLSKD_SHARED_DIR: /music
       SLSKD_USERNAME: '{{ soulseek_ui_user }}'
       SLSKD_PASSWORD: '{{ soulseek_ui_password }}'
       SLSKD_SLSK_USERNAME: '{{ soulseek_user }}'
       SLSKD_SLSK_PASSWORD: '{{ soulseek_password }}' 
     volumes:
-      - '/srv/docker/soulseek:/app'
-      - '/srv/docker/soulseek/downloads:/downloads'
-      - '/srv/docker/music:/music'
+      - /srv/docker/soulseek:/app
+      - /srv/docker/soulseek/downloads:/downloads
+      - /srv/docker/music:/music
     networks:
       - name: '{{ network }}'
-    restart_policy: 'always'
+    restart_policy: always
     state: started
 
 - name: correct downloads dir
   ansible.builtin.file:
     path: /srv/docker/soulseek/downloads
-    owner: '1000'
-    group: '1000'
+    owner: administrator 
+    group: administrator 
     mode: '0755'
-    state: 'directory'
+    state: directory

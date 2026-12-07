@@ -5,8 +5,8 @@
     ports:
       - '31416:31416'
     volumes:
-      - '/srv/docker/boinc:/var/lib/boinc'
+      - /srv/docker/boinc:/var/lib/boinc
     networks:
       - name: '{{ network }}'
-    restart_policy: 'always'
+    restart_policy: always
     state: started

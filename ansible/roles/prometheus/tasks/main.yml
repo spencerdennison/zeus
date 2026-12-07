@@ -14,8 +14,8 @@
       - '9090:9090'
     volumes:
       - '{{ playbook_dir }}/roles/prometheus/files/prometheus.yml:/etc/prometheus/prometheus.yml'
-      - '/srv/docker/prometheus/:/prometheus'
+      - /srv/docker/prometheus/:/prometheus
     networks:
       - name: '{{ network }}'
-    restart_policy: 'always'
+    restart_policy: always
     state: started

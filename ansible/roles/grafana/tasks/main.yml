@@ -15,10 +15,10 @@
     env:
       GF_SECURITY_ADMIN_USER: '{{ grafana_user }}'
       GF_SECURITY_ADMIN_PASSWORD: '{{ grafana_password }}'
-      GF_PLUGINS_PREINSTALL: 'yesoreyeram-infinity-datasource'
+      GF_PLUGINS_PREINSTALL: yesoreyeram-infinity-datasource
     volumes:
-      - '/srv/docker/grafana/:/var/lib/grafana'
+      - /srv/docker/grafana/:/var/lib/grafana
     networks:
       - name: '{{ network }}'
-    restart_policy: 'always'
+    restart_policy: always
     state: started

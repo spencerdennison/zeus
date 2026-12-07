@@ -5,13 +5,13 @@
     ports:
       - '8080:8080'
     devices:
-      - '/dev/kmsg:/dev/kmsg'
+      - /dev/kmsg:/dev/kmsg
     volumes:
-      - '/:/rootfs:ro'
-      - '/var/run:/var/run:ro'
-      - '/sys:/sys:ro'
-      - '/var/lib/docker:/var/lib/docker:ro'
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
     networks:
       - name: '{{ network }}'
-    restart_policy: 'always'
+    restart_policy: always
     state: started
