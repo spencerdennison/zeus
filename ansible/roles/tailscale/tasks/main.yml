@@ -1,3 +1,6 @@
 - name: install
   ansible.builtin.shell:
     cmd: curl -fsSL https://tailscale.com/install.sh | sh
+
+- name: start tailscale
+  ansible.builtin.shell: sudo tailscale up
