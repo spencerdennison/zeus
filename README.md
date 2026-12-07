@@ -29,16 +29,10 @@ Change directory to zeus
 cd zeus
 ```
 
-Update and upgrade apt package repository
+Install prerequisites 
 
 ```bash
-./scripts/update_pkgs.sh
-```
-
-Install Ansible and Git
-
-```bash
-sudo apt install ansible git
+./scripts/prerequisites.sh
 ```
 
 Run Ansible playbooks
@@ -49,19 +43,8 @@ Run Ansible playbooks
 
 ## Post-Installation
 
-- Briefly Allow SSH to server using password, ensure to revert
-
-Copy SSH key from control device to server
-
-```bash
-ssh-copy-id -i ~/.ssh/key.pub administrator@zeus.spencerdennison.com
-```
-
-Add server to Tailscale network
-
-```bash
-sudo tailscale up
-```
+- Briefly Allow SSH to server using password for ssh-copy, 
+revert after ensuring SSH access works as intended
 
 Reboot server
 
