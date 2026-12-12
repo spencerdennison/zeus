@@ -10,7 +10,9 @@
       TZ: America/Denver
       FTLCONF_webserver_api_password: '{{ pihole_api_password }}'
       FTLCONF_dns_listeningMode: ALL
-      FTLCONF_misc_dnsmasq_lines: 'address=/*{{ domain }}/{{ ip }}|dns-forward-max=300'
+      FTLCONF_misc_dnsmasq_lines: |
+        address=/*{{ domain }}/{{ ip }}
+        dns-forward-max=300
       FTLCONF_dns_upstreams: '1.1.1.1;1.0.0.1'
     volumes:
       - /srv/docker/pihole:/etc/pihole
