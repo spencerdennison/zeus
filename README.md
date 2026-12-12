@@ -29,10 +29,16 @@ Change directory to zeus
 cd zeus
 ```
 
+Update package repository
+
+```bash
+./scripts/update-pkgs.sh
+```
+
 Install prerequisites 
 
 ```bash
-./scripts/prerequisites.sh
+sudo apt install ansible git
 ```
 
 Run Ansible playbooks
