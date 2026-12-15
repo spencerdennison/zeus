@@ -1,10 +1,27 @@
-- name: create owned folder
+- name: create owned dir
   ansible.builtin.file:
     path: /srv/docker/grafana
     owner: '472'
     group: '472'
     mode: '0755'
     state: directory
+
+- name: create dashboards dir
+  ansible.builtin.file:
+    path: /srv/docker/grafana/dashboards
+    owner: '472'
+    group: '472'
+    mode: '0755'
+    state: directory
+
+- name: move dashboard file
+  ansible.builtin.template:
+    src: fleet-overview.j2 
+    dest: /srv/docker/grafana/dashboards/fleet-overview.yaml 
+    owner: '472'
+    group: '472'
+    mode: '0644'
+  notify: restart grafana
 
 - name: start container
   community.docker.docker_container:

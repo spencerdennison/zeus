@@ -1,0 +1,1670 @@
+apiVersion: dashboard.grafana.app/v2
+kind: Dashboard
+metadata:
+  name: adqkqbw
+  namespace: default
+  uid: 460d1d77-3b96-4e90-934f-e1ed8fcd6dc7
+  resourceVersion: '1796500417094989'
+  generation: 3
+  creationTimestamp: '2026-11-30T07:26:44Z'
+  labels:
+    grafana.app/deprecatedInternalID: '1604272802058240'
+  annotations:
+    grafana.app/createdBy: user:ag3k4mhv7tx4we
+    grafana.app/saved-from-ui: Grafana v13.3.1 (da3aa3ff57)
+    grafana.app/updatedBy: user:ag3k4mhv7tx4we
+    grafana.app/updatedTimestamp: '2026-12-05T19:53:37Z'
+spec:
+  annotations:
+    - kind: AnnotationQuery
+      spec:
+        query:
+          kind: DataQuery
+          group: grafana
+          version: v0
+          datasource:
+            name: '-- Grafana --'
+          spec: {}
+        enable: true
+        hide: true
+        iconColor: rgba(0, 211, 255, 1)
+        name: Annotations & Alerts
+        builtIn: true
+  cursorSync: 'Off'
+  description: Main dashboard.
+  editable: true
+  elements:
+    panel-10:
+      kind: Panel
+      spec:
+        id: 10
+        title: Net
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      expr: >-
+                        sum(rate(node_network_receive_bytes_total[1m])) +
+                        sum(rate(node_network_transmit_bytes_total[1m]))
+                      legendFormat: __auto
+                      range: true
+                  refId: A
+                  hidden: false
+            transformations: []
+            queryOptions: {}
+        vizConfig:
+          kind: VizConfig
+          group: stat
+          version: 13.3.1
+          spec:
+            options:
+              colorMode: none
+              graphMode: none
+              justifyMode: center
+              orientation: auto
+              percentChangeColorMode: standard
+              reduceOptions:
+                calcs: []
+                fields: ''
+                values: false
+              showPercentChange: false
+              text:
+                valueSize: 40
+              textMode: value
+              wideLayout: false
+            fieldConfig:
+              defaults:
+                unit: binBps
+                thresholds:
+                  mode: absolute
+                  steps:
+                    - value: 0
+                      color: green
+                    - value: 80
+                      color: red
+                color:
+                  mode: fixed
+                  fixedColor: blue
+              overrides: []
+    panel-11:
+      kind: Panel
+      spec:
+        id: 11
+        title: Containers
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: group by (name) (container_last_seen{name!=""})
+                      format: table
+                      instant: true
+                      interval: ''
+                      legendFormat: __auto
+                      range: false
+                  refId: A
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: >-
+                        sum by (name)
+                        (rate(container_cpu_user_seconds_total{name!=""}[1m]) *
+                        100)
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: B
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: sum by (name) (container_memory_usage_bytes{name!=""})
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: C
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: >-
+                        sum by (name)
+                        (rate(container_network_receive_bytes_total{name!=""}[1m]))
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: D
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: >-
+                        sum by (name)
+                        (rate(container_network_transmit_bytes_total{name!=""}[1m]))
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: E
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: group by (name) (container_health_state{name!=""})
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: F
+                  hidden: false
+            transformations:
+              - kind: Transformation
+                group: joinByField
+                spec:
+                  options:
+                    byField: name
+                    keepUnjoinedFrames: false
+                    mode: outerTabular
+              - kind: Transformation
+                group: organize
+                spec:
+                  options:
+                    excludeByName:
+                      Time: true
+                      Time 1: true
+                      Time 2: true
+                      Time 3: true
+                      Time 4: true
+                      Time 5: true
+                      Time 6: true
+                      Value: true
+                      'Value #A': true
+                    includeByName: {}
+                    indexByName:
+                      Time 1: 7
+                      Time 2: 8
+                      Time 3: 9
+                      Time 4: 10
+                      Time 5: 11
+                      Time 6: 12
+                      'Value #A': 6
+                      'Value #B': 2
+                      'Value #C': 3
+                      'Value #D': 4
+                      'Value #E': 5
+                      'Value #F': 1
+                      name: 0
+                    orderByMode: manual
+                    renameByName:
+                      Value: ''
+                      'Value #B': CPU Util
+                      'Value #C': Mem Util
+                      'Value #D': Net RX
+                      'Value #E': Net TX
+                      'Value #F': Status
+                      name: Name
+            queryOptions: {}
+        vizConfig:
+          kind: VizConfig
+          group: table
+          version: 13.3.1
+          spec:
+            options:
+              cellHeight: sm
+              enablePagination: true
+              showHeader: true
+              sortBy: []
+              zebraStriping: false
+            fieldConfig:
+              defaults:
+                thresholds:
+                  mode: percentage
+                  steps:
+                    - value: 0
+                      color: '#00e609'
+                color:
+                  mode: fixed
+                  fixedColor: transparent
+                custom:
+                  align: auto
+                  cellOptions:
+                    type: auto
+                  filterable: false
+                  footer:
+                    reducers: []
+                  inspect: false
+                  styleField: Time
+                  wrapHeaderText: false
+                  wrapText: false
+                fieldMinMax: false
+              overrides:
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: CPU Util
+                  properties:
+                    - id: unit
+                      value: percent
+                    - id: decimals
+                      value: 2
+                    - id: custom.width
+                      value: 84
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: CPU Util
+                  properties:
+                    - id: custom.width
+                      value: 120
+                    - id: unit
+                      value: percent
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: Mem Util
+                  properties:
+                    - id: unit
+                      value: bytes
+                    - id: custom.width
+                      value: 96
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: Net RX
+                  properties:
+                    - id: unit
+                      value: binBps
+                    - id: custom.width
+                      value: 81
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: Net TX
+                  properties:
+                    - id: unit
+                      value: binBps
+                    - id: custom.width
+                      value: 81
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: Name
+                  properties:
+                    - id: custom.width
+                      value: 130
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: Status
+                  properties:
+                    - id: custom.width
+                      value: 72
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: Status
+                  properties:
+                    - id: custom.cellOptions
+                      value:
+                        type: color-text
+                    - id: mappings
+                      value:
+                        - options:
+                            '0':
+                              color: '#ff1a1a'
+                              index: 0
+                              text: Unhealthy
+                            '1':
+                              color: '#00e660'
+                              index: 1
+                              text: Healthy
+                          type: value
+    panel-14:
+      kind: Panel
+      spec:
+        id: 14
+        title: Containers
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      expr: count(container_last_seen{image!=""})
+                      legendFormat: __auto
+                      range: true
+                  refId: A
+                  hidden: false
+            transformations: []
+            queryOptions: {}
+        vizConfig:
+          kind: VizConfig
+          group: stat
+          version: 13.3.1
+          spec:
+            options:
+              colorMode: none
+              graphMode: none
+              justifyMode: center
+              orientation: auto
+              percentChangeColorMode: standard
+              reduceOptions:
+                calcs: []
+                fields: ''
+                values: false
+              showPercentChange: false
+              text:
+                valueSize: 40
+              textMode: value
+              wideLayout: false
+            fieldConfig:
+              defaults:
+                thresholds:
+                  mode: absolute
+                  steps:
+                    - value: 0
+                      color: green
+                color:
+                  mode: fixed
+                  fixedColor: blue
+              overrides:
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: count(rate(container_last_seen{name=~".+"}[1m]))
+                  properties: []
+    panel-15:
+      kind: Panel
+      spec:
+        id: 15
+        title: CO₂e
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: yesoreyeram-infinity-datasource
+                    version: v0
+                    datasource:
+                      name: cg3rn7olc53b4f
+                    spec:
+                      columns: []
+                      computed_columns: []
+                      filters: []
+                      format: table
+                      global_query_id: ''
+                      parser: backend
+                      root_selector: switch:0.apower
+                      source: url
+                      type: json
+                      url: http://192.168.1.26/rpc/Shelly.GetStatus
+                      url_options:
+                        data: ''
+                        method: GET
+                        params: []
+                  refId: A
+                  hidden: true
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: yesoreyeram-infinity-datasource
+                    version: v0
+                    datasource:
+                      name: cg3rn7olc53b4f
+                    spec:
+                      columns: []
+                      filters: []
+                      format: table
+                      global_query_id: ''
+                      parser: backend
+                      root_selector: switch:0.apower
+                      source: url
+                      type: json
+                      url: http://192.168.1.27/rpc/Shelly.GetStatus
+                      url_options:
+                        data: ''
+                        method: GET
+                  refId: B
+                  hidden: true
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: __expr__
+                    version: v0
+                    datasource:
+                      name: __expr__
+                    spec:
+                      expression: ${A} + ${B}
+                      type: math
+                  refId: C
+                  hidden: true
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: __expr__
+                    version: v0
+                    datasource:
+                      name: __expr__
+                    spec:
+                      expression: ${C} * 24 * 384 / 1000000
+                      type: math
+                  refId: D
+                  hidden: false
+            transformations: []
+            queryOptions: {}
+        vizConfig:
+          kind: VizConfig
+          group: stat
+          version: 13.3.1
+          spec:
+            options:
+              colorMode: none
+              graphMode: none
+              justifyMode: center
+              orientation: auto
+              percentChangeColorMode: standard
+              reduceOptions:
+                calcs: []
+                fields: ''
+                values: false
+              showPercentChange: false
+              text:
+                valueSize: 40
+              textMode: value
+              wideLayout: false
+            fieldConfig:
+              defaults:
+                unit: kg/d
+                thresholds:
+                  mode: absolute
+                  steps:
+                    - value: 0
+                      color: green
+                    - value: 80
+                      color: red
+                color:
+                  mode: fixed
+                  fixedColor: blue
+              overrides: []
+    panel-5:
+      kind: Panel
+      spec:
+        id: 5
+        title: Systems
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: time() - (max by(hostname) (node_boot_time_seconds))
+                      format: table
+                      instant: true
+                      interval: ''
+                      legendFormat: __auto
+                      range: false
+                  refId: A
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: sum by(hostname) (machine_cpu_cores)
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: C
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: sum by(hostname) (node_memory_MemTotal_bytes)
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: D
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: >-
+                        sum by (hostname)
+                        (node_filesystem_size_bytes{fstype!~"tmpfs|devtmpfs|overlay|squashfs|efivarfs"})
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: E
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: >-
+                        100 - (avg by (hostname)
+                        (rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100)
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: F
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: >-
+                        sum by (hostname) ((node_memory_MemTotal_bytes -
+                        node_memory_MemAvailable_bytes) /
+                        node_memory_MemTotal_bytes * 100)
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: G
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: >-
+                        100 * (1 - sum by (hostname)
+                        (node_filesystem_free_bytes{fstype!~"tmpfs|devtmpfs|overlay|squashfs|efivarfs"})
+                        / sum by (hostname)
+                        (node_filesystem_size_bytes{fstype!~"tmpfs|devtmpfs|overlay|squashfs|efivarfs"}))
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: H
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: max by (hostname) (node_hwmon_temp_celsius)
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: J
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: avg by (hostname) (node_cpu_frequency_hertz)
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: K
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: group by (hostname, model_name) (node_cpu_info)
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: L
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: group by (hostname, pretty_name) (node_os_info)
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: M
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: >-
+                        sum by (hostname)
+                        (rate(node_network_receive_bytes_total[1m]))
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: I
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: >-
+                        sum by (hostname)
+                        (rate(node_network_transmit_bytes_total[1m]))
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: O
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      exemplar: false
+                      expr: sum by (hostname) (machine_cpu_physical_cores)
+                      format: table
+                      instant: true
+                      legendFormat: __auto
+                      range: false
+                  refId: P
+                  hidden: false
+            transformations:
+              - kind: Transformation
+                group: joinByField
+                spec:
+                  options:
+                    byField: hostname
+                    keepUnjoinedFrames: false
+                    mode: outerTabular
+              - kind: Transformation
+                group: organize
+                spec:
+                  options:
+                    excludeByName:
+                      Time: true
+                      Time 1: true
+                      Time 10: true
+                      Time 11: true
+                      Time 12: true
+                      Time 13: true
+                      Time 14: true
+                      Time 15: true
+                      Time 16: true
+                      Time 2: true
+                      Time 3: true
+                      Time 4: true
+                      Time 5: true
+                      Time 6: true
+                      Time 7: true
+                      Time 8: true
+                      Time 9: true
+                      'Value #B': false
+                      'Value #L': true
+                      'Value #M': true
+                      'Value #N': true
+                      instance: false
+                    includeByName: {}
+                    indexByName:
+                      Time 1: 16
+                      Time 10: 25
+                      Time 11: 26
+                      Time 12: 27
+                      Time 13: 28
+                      Time 14: 31
+                      Time 15: 32
+                      Time 2: 17
+                      Time 3: 18
+                      Time 4: 19
+                      Time 5: 20
+                      Time 6: 21
+                      Time 7: 22
+                      Time 8: 23
+                      Time 9: 24
+                      'Value #A': 2
+                      'Value #B': 9
+                      'Value #C': 5
+                      'Value #D': 10
+                      'Value #E': 12
+                      'Value #F': 6
+                      'Value #G': 11
+                      'Value #H': 13
+                      'Value #I': 14
+                      'Value #J': 8
+                      'Value #K': 7
+                      'Value #L': 29
+                      'Value #M': 30
+                      'Value #O': 15
+                      'Value #P': 4
+                      hostname: 0
+                      model_name: 3
+                      pretty_name: 1
+                    orderByMode: manual
+                    renameByName:
+                      Time 2: ''
+                      'Value #A': Uptime
+                      'Value #B': PWR
+                      'Value #C': Threads
+                      'Value #D': Mem
+                      'Value #E': Disk
+                      'Value #F': CPU Util
+                      'Value #G': Mem Util
+                      'Value #H': Disk Util
+                      'Value #I': Net RX
+                      'Value #J': CPU Temp
+                      'Value #K': CPU Freq
+                      'Value #O': Net TX
+                      'Value #P': Cores
+                      hostname: Hostname
+                      machine: Machine
+                      machine 1: Machine
+                      model_name: CPU
+                      name: OS
+                      pretty_name: OS
+                      release: OS
+                      version: Version
+            queryOptions: {}
+        vizConfig:
+          kind: VizConfig
+          group: table
+          version: 13.3.1
+          spec:
+            options:
+              cellHeight: sm
+              enablePagination: true
+              showHeader: true
+              sortBy: []
+              zebraStriping: false
+            fieldConfig:
+              defaults:
+                thresholds:
+                  mode: percentage
+                  steps:
+                    - value: 0
+                      color: '#00e609'
+                color:
+                  mode: fixed
+                  fixedColor: transparent
+                custom:
+                  align: auto
+                  cellOptions:
+                    type: auto
+                  filterable: false
+                  footer:
+                    reducers: []
+                  inspect: false
+                  styleField: Time
+                  wrapHeaderText: false
+                  wrapText: false
+                fieldMinMax: false
+              overrides:
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: Uptime
+                  properties:
+                    - id: unit
+                      value: s
+                    - id: custom.width
+                      value: 81
+                    - id: decimals
+                      value: 0
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: Cores
+                  properties:
+                    - id: unit
+                      value: none
+                    - id: custom.width
+                      value: 67
+                    - id: unit
+                      value: C
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: Mem
+                  properties:
+                    - id: unit
+                      value: bytes
+                    - id: custom.width
+                      value: 73
+                    - id: decimals
+                      value: 0
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: Disk
+                  properties:
+                    - id: unit
+                      value: bytes
+                    - id: custom.width
+                      value: 78
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: CPU Util
+                  properties:
+                    - id: unit
+                      value: percent
+                    - id: mappings
+                      value:
+                        - options:
+                            from: 80
+                            result:
+                              color: '#ff1a1a'
+                              index: 0
+                            to: 100
+                          type: range
+                        - options:
+                            from: 60
+                            result:
+                              color: '#ff8000'
+                              index: 1
+                            to: 79
+                          type: range
+                        - options:
+                            from: 0
+                            result:
+                              color: '#00e660'
+                              index: 2
+                            to: 59
+                          type: range
+                    - id: custom.cellOptions
+                      value:
+                        mode: lcd
+                        type: gauge
+                        valueDisplayMode: text
+                    - id: custom.width
+                      value: 281
+                    - id: max
+                      value: 100
+                    - id: min
+                      value: 0
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: Mem Util
+                  properties:
+                    - id: unit
+                      value: percent
+                    - id: custom.cellOptions
+                      value:
+                        type: color-text
+                    - id: mappings
+                      value:
+                        - options:
+                            from: 80
+                            result:
+                              color: '#ff1a1a'
+                              index: 0
+                            to: 100
+                          type: range
+                        - options:
+                            from: 60
+                            result:
+                              color: '#ff8000'
+                              index: 1
+                            to: 79
+                          type: range
+                        - options:
+                            from: 0
+                            result:
+                              color: '#00e660'
+                              index: 2
+                            to: 59
+                          type: range
+                    - id: custom.width
+                      value: 88
+                    - id: max
+                    - id: min
+                      value: 0
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: Disk Util
+                  properties:
+                    - id: custom.width
+                      value: 88
+                    - id: unit
+                      value: percent
+                    - id: mappings
+                      value:
+                        - options:
+                            from: 80
+                            result:
+                              color: '#ff1a1a'
+                              index: 0
+                            to: 100
+                          type: range
+                        - options:
+                            from: 60
+                            result:
+                              color: '#ff8000'
+                              index: 1
+                            to: 79
+                          type: range
+                        - options:
+                            from: 0
+                            result:
+                              color: '#00e660'
+                              index: 2
+                            to: 59
+                          type: range
+                    - id: custom.cellOptions
+                      value:
+                        type: color-text
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: Net RX
+                  properties:
+                    - id: unit
+                      value: binBps
+                    - id: custom.width
+                      value: 80
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: CPU Temp
+                  properties:
+                    - id: custom.width
+                      value: 99
+                    - id: unit
+                      value: celsius
+                    - id: mappings
+                      value:
+                        - options:
+                            from: 90
+                            result:
+                              color: '#ff1a1a'
+                              index: 0
+                            to: 100
+                          type: range
+                        - options:
+                            from: 59
+                            result:
+                              color: '#ff8000'
+                              index: 1
+                            to: 89
+                          type: range
+                        - options:
+                            from: 0
+                            result:
+                              color: '#00e660'
+                              index: 2
+                            to: 69
+                          type: range
+                    - id: custom.cellOptions
+                      value:
+                        type: color-text
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: Hostname
+                  properties:
+                    - id: custom.width
+                      value: 91
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: CPU
+                  properties:
+                    - id: custom.width
+                      value: 310
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: OS
+                  properties:
+                    - id: custom.width
+                      value: 204
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: CPU Freq
+                  properties:
+                    - id: unit
+                      value: rothz
+                    - id: custom.width
+                      value: 91
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: Net TX
+                  properties:
+                    - id: unit
+                      value: binBps
+                    - id: custom.width
+                      value: 80
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: Threads
+                  properties:
+                    - id: custom.width
+                      value: 83
+                    - id: unit
+                      value: T
+    panel-6:
+      kind: Panel
+      spec:
+        id: 6
+        title: CPU(s)
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      expr: sum(machine_cpu_physical_cores)
+                      legendFormat: __auto
+                      range: true
+                  refId: A
+                  hidden: false
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      expr: sum(machine_cpu_cores)
+                      instant: false
+                      legendFormat: __auto
+                      range: true
+                  refId: B
+                  hidden: false
+            transformations: []
+            queryOptions: {}
+        vizConfig:
+          kind: VizConfig
+          group: stat
+          version: 13.3.1
+          spec:
+            options:
+              colorMode: none
+              graphMode: none
+              justifyMode: center
+              orientation: vertical
+              percentChangeColorMode: standard
+              reduceOptions:
+                calcs: []
+                fields: ''
+                values: false
+              showPercentChange: false
+              text:
+                valueSize: 40
+              textMode: value
+              wideLayout: false
+            fieldConfig:
+              defaults:
+                thresholds:
+                  mode: absolute
+                  steps:
+                    - value: 0
+                      color: green
+                color:
+                  mode: fixed
+                  fixedColor: blue
+              overrides:
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: sum(machine_cpu_physical_cores)
+                  properties:
+                    - id: unit
+                      value: C
+                - matcher:
+                    id: byName
+                    scope: series
+                    options: sum(machine_cpu_cores)
+                  properties:
+                    - id: unit
+                      value: T
+    panel-7:
+      kind: Panel
+      spec:
+        id: 7
+        title: Pwr
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: yesoreyeram-infinity-datasource
+                    version: v0
+                    datasource:
+                      name: cg3rn7olc53b4f
+                    spec:
+                      columns: []
+                      computed_columns: []
+                      filters: []
+                      format: table
+                      global_query_id: ''
+                      parser: backend
+                      root_selector: switch:0.apower
+                      source: url
+                      type: json
+                      url: http://192.168.1.26/rpc/Shelly.GetStatus
+                      url_options:
+                        data: ''
+                        method: GET
+                        params: []
+                  refId: A
+                  hidden: true
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: yesoreyeram-infinity-datasource
+                    version: v0
+                    datasource:
+                      name: cg3rn7olc53b4f
+                    spec:
+                      columns: []
+                      filters: []
+                      format: table
+                      global_query_id: ''
+                      parser: backend
+                      root_selector: switch:0.apower
+                      source: url
+                      type: json
+                      url: http://192.168.1.27/rpc/Shelly.GetStatus
+                      url_options:
+                        data: ''
+                        method: GET
+                  refId: B
+                  hidden: true
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: __expr__
+                    version: v0
+                    datasource:
+                      name: __expr__
+                    spec:
+                      expression: ${A} + ${B}
+                      type: math
+                  refId: C
+                  hidden: false
+            transformations: []
+            queryOptions: {}
+        vizConfig:
+          kind: VizConfig
+          group: stat
+          version: 13.3.1
+          spec:
+            options:
+              colorMode: none
+              graphMode: none
+              justifyMode: center
+              orientation: auto
+              percentChangeColorMode: standard
+              reduceOptions:
+                calcs: []
+                fields: ''
+                values: false
+              showPercentChange: false
+              text:
+                valueSize: 40
+              textMode: value
+              wideLayout: false
+            fieldConfig:
+              defaults:
+                unit: watt
+                thresholds:
+                  mode: absolute
+                  steps:
+                    - value: 0
+                      color: green
+                    - value: 80
+                      color: red
+                color:
+                  mode: fixed
+                  fixedColor: blue
+              overrides: []
+    panel-8:
+      kind: Panel
+      spec:
+        id: 8
+        title: Mem
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      expr: sum(node_memory_MemTotal_bytes)
+                      legendFormat: __auto
+                      range: true
+                  refId: A
+                  hidden: false
+            transformations: []
+            queryOptions: {}
+        vizConfig:
+          kind: VizConfig
+          group: stat
+          version: 13.3.1
+          spec:
+            options:
+              colorMode: none
+              graphMode: none
+              justifyMode: center
+              orientation: auto
+              percentChangeColorMode: standard
+              reduceOptions:
+                calcs: []
+                fields: ''
+                values: false
+              showPercentChange: false
+              text:
+                valueSize: 40
+              textMode: value
+              wideLayout: false
+            fieldConfig:
+              defaults:
+                unit: bytes
+                decimals: 0
+                thresholds:
+                  mode: absolute
+                  steps:
+                    - value: 0
+                      color: green
+                    - value: 80
+                      color: red
+                color:
+                  mode: fixed
+                  fixedColor: blue
+              overrides: []
+    panel-9:
+      kind: Panel
+      spec:
+        id: 9
+        title: Disk
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+              - kind: PanelQuery
+                spec:
+                  query:
+                    kind: DataQuery
+                    group: prometheus
+                    version: v0
+                    datasource:
+                      name: cg3k4xflhnl6oc
+                    spec:
+                      editorMode: code
+                      expr: >-
+                        sum(node_filesystem_size_bytes{fstype!~"tmpfs|devtmpfs|overlay|squashfs|efivarfs"})
+                      legendFormat: __auto
+                      range: true
+                  refId: A
+                  hidden: false
+            transformations: []
+            queryOptions: {}
+        vizConfig:
+          kind: VizConfig
+          group: stat
+          version: 13.3.1
+          spec:
+            options:
+              colorMode: none
+              graphMode: none
+              justifyMode: center
+              orientation: auto
+              percentChangeColorMode: standard
+              reduceOptions:
+                calcs: []
+                fields: ''
+                values: false
+              showPercentChange: false
+              text:
+                valueSize: 40
+              textMode: value
+              wideLayout: false
+            fieldConfig:
+              defaults:
+                unit: bytes
+                thresholds:
+                  mode: absolute
+                  steps:
+                    - value: 0
+                      color: green
+                    - value: 80
+                      color: red
+                color:
+                  mode: fixed
+                  fixedColor: blue
+              overrides: []
+  layout:
+    kind: GridLayout
+    spec:
+      items:
+        - kind: GridLayoutItem
+          spec:
+            x: 0
+            'y': 0
+            width: 2
+            height: 3
+            element:
+              kind: ElementReference
+              name: panel-14
+        - kind: GridLayoutItem
+          spec:
+            x: 2
+            'y': 0
+            width: 3
+            height: 3
+            element:
+              kind: ElementReference
+              name: panel-6
+        - kind: GridLayoutItem
+          spec:
+            x: 5
+            'y': 0
+            width: 3
+            height: 3
+            element:
+              kind: ElementReference
+              name: panel-8
+        - kind: GridLayoutItem
+          spec:
+            x: 8
+            'y': 0
+            width: 3
+            height: 3
+            element:
+              kind: ElementReference
+              name: panel-9
+        - kind: GridLayoutItem
+          spec:
+            x: 11
+            'y': 0
+            width: 4
+            height: 3
+            element:
+              kind: ElementReference
+              name: panel-10
+        - kind: GridLayoutItem
+          spec:
+            x: 15
+            'y': 0
+            width: 3
+            height: 3
+            element:
+              kind: ElementReference
+              name: panel-7
+        - kind: GridLayoutItem
+          spec:
+            x: 18
+            'y': 0
+            width: 3
+            height: 3
+            element:
+              kind: ElementReference
+              name: panel-15
+        - kind: GridLayoutItem
+          spec:
+            x: 0
+            'y': 3
+            width: 24
+            height: 6
+            element:
+              kind: ElementReference
+              name: panel-5
+        - kind: GridLayoutItem
+          spec:
+            x: 0
+            'y': 9
+            width: 6
+            height: 22
+            element:
+              kind: ElementReference
+              name: panel-11
+  links: []
+  liveNow: false
+  preload: false
+  tags: []
+  timeSettings:
+    timezone: browser
+    from: now-5m
+    to: now
+    autoRefresh: auto
+    autoRefreshIntervals:
+      - 5s
+      - 10s
+      - 30s
+      - 1m
+      - 5m
+      - 15m
+      - 30m
+      - 1h
+      - 2h
+      - 1d
+    hideTimepicker: false
+    fiscalYearStartMonth: 0
+  title: Overview
+  variables: []
+  preferences:
+    layout:
+      kind: AutoGridLayout
+      spec:
+        maxColumnCount: 3
+        columnWidthMode: standard
+        rowHeightMode: standard
+        items: []

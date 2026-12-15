@@ -1,0 +1,2 @@
+- name: restart grafana
+  ansible.builtin.shell: docker container restart grafana
