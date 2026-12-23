@@ -6,7 +6,7 @@
     mode: '0755'
     state: directory
 
-- name: create dashboards dir
+- name: create config dir
   ansible.builtin.file:
     path: /srv/docker/grafana/dashboards
     owner: '472'
@@ -14,10 +14,42 @@
     mode: '0755'
     state: directory
 
-- name: move dashboard file
+- name: create datasources dir
+  ansible.builtin.file:
+    path: /srv/docker/grafana/provisioning/datasources
+    owner: '472'
+    group: '472'
+    mode: '0755'
+    state: directory
+
+- name: create dashboards dir
+  ansible.builtin.file:
+    path: /srv/docker/grafana/provisioning/dashboards
+    owner: '472'
+    group: '472'
+    mode: '0755'
+    state: directory
+
+- name: deploy config file
   ansible.builtin.template:
-    src: fleet-overview.j2 
-    dest: /srv/docker/grafana/dashboards/fleet-overview.yaml 
+    src: default.j2
+    dest: /srv/docker/grafana/provisioning/dashboards/default.yaml
+    owner: '472'
+    group: '472'
+    mode: '0644'
+
+- name: deploy datasources file
+  ansible.builtin.template:
+    src: datasources.j2
+    dest: /srv/docker/grafana/provisioning/datasources/datasources.yaml
+    owner: '472'
+    group: '472'
+    mode: '0644'
+
+- name: deploy dashboard file
+  ansible.builtin.template:
+    src: fleet-overview.j2
+    dest: /srv/docker/grafana/dashboards/fleet-overview.json
     owner: '472'
     group: '472'
     mode: '0644'
@@ -35,6 +67,8 @@
       GF_PLUGINS_PREINSTALL: yesoreyeram-infinity-datasource
     volumes:
       - /srv/docker/grafana/:/var/lib/grafana
+      - /srv/docker/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards
+      - /srv/docker/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources
     networks:
       - name: '{{ network }}'
     restart_policy: always
